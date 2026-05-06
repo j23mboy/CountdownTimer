@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>倒數計時器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="timer-card" aria-labelledby="app-title">
+            <p class="eyebrow">Web Countdown Utility</p>
+            <h1 id="app-title">倒數計時器</h1>
+            <p class="subtitle">輸入秒數後開始倒數，可暫停、繼續與重置。</p>
+            <p class="sr-only" id="keyboard-help">鍵盤操作說明：按 Enter 開始或繼續倒數，按空白鍵可在開始與暫停之間切換，按 S 可停止，按 R 可重置，按 Alt 加 1、2、3 可快速套用 30 秒、1 分鐘、5 分鐘。</p>
+
+            <form class="controls" id="timer-form" novalidate>
+                <label class="input-group" for="seconds-input">
+                    <span>倒數秒數</span>
+                    <input
+                        id="seconds-input"
+                        name="seconds"
+                        type="number"
+                        min="1"
+                        step="1"
+                        inputmode="numeric"
+                        placeholder="例如 90"
+                        aria-describedby="input-hint error-message keyboard-help"
+                    >
+                </label>
+                <p class="hint" id="input-hint">請輸入大於 0 的整數，顯示格式會自動轉為 mm:ss。</p>
+                <p class="error-message" id="error-message" role="alert" hidden></p>
+
+                <div class="preset-row" aria-label="快捷時間設定">
+                    <button type="button" class="preset-button" data-shortcut-seconds="30" aria-keyshortcuts="Alt+1" aria-label="套用 30 秒快捷時間，快捷鍵 Alt 加 1">30 秒</button>
+                    <button type="button" class="preset-button" data-shortcut-seconds="60" aria-keyshortcuts="Alt+2" aria-label="套用 1 分鐘快捷時間，快捷鍵 Alt 加 2">1 分鐘</button>
+                    <button type="button" class="preset-button" data-shortcut-seconds="300" aria-keyshortcuts="Alt+3" aria-label="套用 5 分鐘快捷時間，快捷鍵 Alt 加 3">5 分鐘</button>
+                </div>
+
+                <div class="button-row" aria-describedby="keyboard-help">
+                    <button type="submit" id="start-button" class="primary" aria-keyshortcuts="Enter Space">開始</button>
+                    <button type="button" id="pause-button" aria-keyshortcuts="Space">暫停</button>
+                    <button type="button" id="stop-button" class="danger" aria-keyshortcuts="S">停止</button>
+                    <button type="button" id="reset-button" aria-keyshortcuts="R">重置</button>
+                </div>
+            </form>
+
+            <section class="display-panel" aria-labelledby="status-text" aria-describedby="message-text keyboard-help">
+                <p class="status-label">目前狀態</p>
+                <p class="status-text" id="status-text" role="status" aria-live="polite" aria-atomic="true">待機中</p>
+                <div class="time-display" id="time-display" role="timer" aria-live="off">00:00</div>
+                <p class="message-text" id="message-text">請先輸入秒數後再開始倒數。</p>
+            </section>
+            <p class="sr-only" id="screen-reader-announcement" aria-live="polite" aria-atomic="true"></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
